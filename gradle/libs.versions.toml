@@ -1,34 +1,35 @@
 [versions]
-agp = "9.2.1"
+agp = "9.5.3"
 app-versionCode = "28"
 app-versionName = "2026.1"
 android-compileSdk = "37"
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "37"
 androidx-activity = "1.13.0"
-androidx-appcompat = "1.7.1"
-androidx-core = "1.19.0"
+androidx-appcompat = "1.8.0"
+androidx-core = "1.19.1"
 androidx-espresso = "3.7.0"
-androidx-lifecycle = "2.10.0"
+androidx-lifecycle = "2.11.0"
 androidx-testExt = "1.3.0"
-composeMultiplatform = "1.11.1"
+composeMultiplatform = "1.13.0"
 junit = "4.13.2"
-kotlin = "2.4.0"
-material3 = "1.10.0-alpha05"
+kotlin = "2.5.0"
+material3 = "1.13.0"
 materialIconsExtended = "1.7.3"
-androidx-datastore-preference = "1.2.1" # https://developer.android.com/jetpack/androidx/releases/datastore
+androidx-datastore-preference = "1.3.0" # https://developer.android.com/jetpack/androidx/releases/datastore
 koinBoM = "4.2.2" # https://insert-koin.io/docs/setup/koin/
 rubberTextview = "0.0.3"
-ktor = "3.5.1" # https://github.com/ktorio/ktor/releases
+ktor = "3.6.2" # https://github.com/ktorio/ktor/releases
 kotlinxCoroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
-kotlinxSerialization = "1.11.0" # https://github.com/Kotlin/kotlinx.serialization/releases
-buildKonfig = "0.22.0" # https://github.com/yshrsmz/BuildKonfig/releases
-androidx-navigation-compose = "2.9.2"
+kotlinxSerialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
+buildKonfig = "0.24.1" # https://github.com/yshrsmz/BuildKonfig/releases
+androidx-navigation-compose = "2.10.0"
 composable-core = "1.49.9"
-googleServices = "4.5.0" # https://developers.google.com/android/guides/google-services-plugin
-firebaseCrashlyticsPlugin = "3.0.7" # https://firebase.google.com/docs/crashlytics
-gitliveFirebase = "2.4.0" # https://github.com/GitLiveApp/firebase-kotlin-sdk/releases
-firebaseBom = "34.15.0" # https://firebase.google.com/docs/android/learn-more#bom
+googleServices = "4.6.0" # https://developers.google.com/android/guides/google-services-plugin
+firebaseCrashlyticsPlugin = "3.0.8" # https://firebase.google.com/docs/crashlytics
+gitliveFirebase = "3.0.0" # https://github.com/GitLiveApp/firebase-kotlin-sdk/releases
+firebaseBom = "35.3.0" # https://firebase.google.com/docs/android/learn-more#bom
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
