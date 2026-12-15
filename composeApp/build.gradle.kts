@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.buildKonfig)
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebaseCrashlytics)
+    alias(libs.plugins.baselineprofile)
 }
 
 kotlin {
@@ -39,6 +40,7 @@ kotlin {
             implementation(libs.gitlive.firebase.crashlytics)
             implementation(libs.gitlive.firebase.analytics)
             implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.profileinstaller)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
@@ -110,6 +112,7 @@ android {
 
 dependencies {
     debugImplementation(libs.compose.uiTooling)
+    baselineProfile(project(":baselineprofile"))
 }
 
 buildkonfig {

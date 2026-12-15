@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -101,7 +102,7 @@ fun CurrencyTable(
     }
 
     RubberDragBox(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.testTag("currency_table").fillMaxSize(),
         state = rubberState,
         enabled = !state.isExpanded,
         dragThreshold = dragThreshold,
@@ -131,6 +132,7 @@ fun CurrencyTable(
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
+                                .testTag("table_row")
                                 .then(
                                     if (isAnchorRow) Modifier.weight(1f)
                                     else Modifier.height(nonAnchorRowHeight)

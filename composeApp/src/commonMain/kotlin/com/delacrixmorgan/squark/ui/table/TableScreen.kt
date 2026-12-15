@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -84,6 +85,7 @@ private fun CurrencyHeader(
             Button(
                 onClick = onBaseCurrencyClick,
                 modifier = Modifier
+                    .testTag("base_currency")
                     .weight(1F)
                     .fillMaxHeight(),
                 colors = ButtonDefaults.buttonColors(
@@ -99,6 +101,7 @@ private fun CurrencyHeader(
             Button(
                 onClick = onQuoteCurrencyClick,
                 modifier = Modifier
+                    .testTag("quote_currency")
                     .weight(1F)
                     .fillMaxHeight(),
                 colors = ButtonDefaults.buttonColors(

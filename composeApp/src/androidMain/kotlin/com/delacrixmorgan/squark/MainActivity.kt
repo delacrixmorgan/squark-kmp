@@ -14,8 +14,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -26,6 +29,7 @@ import com.delacrixmorgan.squark.ui.theme.AppTheme
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
+@OptIn(ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity(), KoinComponent {
     private val preferences: PreferencesRepository by inject()
 
@@ -35,7 +39,8 @@ class MainActivity : ComponentActivity(), KoinComponent {
         setContent {
             val theme = remember { mutableStateOf(ThemePreference.Default) }
             AppTheme(theme.value) {
-                Scaffold {
+                // Expose Compose test tags as resource ids so UiAutomator (Baseline Profile generator) can find them.
+                Scaffold(modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                     val insetModifier = Modifier
                         .windowInsetsPadding(WindowInsets.displayCutout)
                         .consumeWindowInsets(it)
