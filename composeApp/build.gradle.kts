@@ -1,6 +1,5 @@
 import com.codingfeline.buildkonfig.compiler.FieldSpec
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -73,6 +72,7 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.mock)
         }
     }
 }
@@ -117,14 +117,6 @@ buildkonfig {
     objectName = "BuildConfig"
 
     defaultConfigs {
-        val localProperties = Properties().apply {
-            val file = rootProject.file("local.properties")
-            if (file.exists()) file.inputStream().use { load(it) }
-        }
-        val apiKey = localProperties.getProperty("SQUARK_API_KEY", "")
-
-        buildConfigField(FieldSpec.Type.STRING, "SQUARK_API_KEY", apiKey)
-        buildConfigField(FieldSpec.Type.STRING, "CURRENCY_BASE_URL", "https://api.apilayer.com")
         buildConfigField(FieldSpec.Type.STRING, "VERSION_CODE", libs.versions.app.versionCode.get())
         buildConfigField(FieldSpec.Type.STRING, "VERSION_NAME", libs.versions.app.versionName.get())
     }

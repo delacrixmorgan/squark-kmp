@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.delacrixmorgan.squark.data.local.entity.CurrencyRatesEntity
 import com.delacrixmorgan.squark.data.mapper.CurrencyMapper
-import com.delacrixmorgan.squark.data.remote.dto.CurrencyLiveResponseDto
+import com.delacrixmorgan.squark.data.remote.dto.ExchangeRatesResponseDto
 import com.delacrixmorgan.squark.domain.model.result.Result
 import com.delacrixmorgan.squark.domain.model.result.exception.DataError.LocalError
 import kotlinx.coroutines.flow.Flow
@@ -41,7 +41,7 @@ class CurrencyCacheLocalDataSourceImpl : CurrencyCacheLocalDataSource, KoinCompo
                     )
                 } else {
                     val bytes = Res.readBytes("files/data_currency.json")
-                    val dto = json.decodeFromString<CurrencyLiveResponseDto>(bytes.decodeToString())
+                    val dto = json.decodeFromString<ExchangeRatesResponseDto>(bytes.decodeToString())
                     CurrencyRatesEntity(
                         quotes = currencyMapper.dtoToEntity(dto).quotes,
                         updatedAt = Instant.DISTANT_PAST,
