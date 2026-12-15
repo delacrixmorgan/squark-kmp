@@ -1,6 +1,5 @@
 package com.delacrixmorgan.squark.ui.preference
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -14,10 +13,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.delacrixmorgan.squark.nav.CurrencyTarget
-import com.delacrixmorgan.squark.nav.preference.PreferencesBottomNavItem
 import com.delacrixmorgan.squark.nav.preference.PreferencesBottomNavHost
+import com.delacrixmorgan.squark.nav.preference.PreferencesBottomNavItem
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PreferencesScreen(
     navHostController: NavHostController,

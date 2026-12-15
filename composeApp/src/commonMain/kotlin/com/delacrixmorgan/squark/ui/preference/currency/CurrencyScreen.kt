@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -65,7 +64,6 @@ import com.delacrixmorgan.squark.ui.theme.DefaultColors
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CurrencyScreen(
     hostInnerPadding: PaddingValues,
@@ -240,7 +238,6 @@ private fun CurrencyItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AppBar(
     scrollBehavior: TopAppBarScrollBehavior,
@@ -271,7 +268,6 @@ private fun AppBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchAppBar(
     state: CurrencyUiState,
