@@ -1,7 +1,7 @@
 [versions]
 agp = "9.5.3"
-app-versionCode = "28"
-app-versionName = "2026.1"
+app-versionCode = "29"
+app-versionName = "2026.2"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
